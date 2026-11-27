@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnow — Reserve your early price</title>
+<meta name="description" content="Winnow scans your Windows PC, explains your old files in plain words, and deletes only what you approve. Everything stays on your computer. Reserve the early price.">
+<meta property="og:title" content="Disk full? Keep the good. Clear the rest.">
+<meta property="og:description" content="An AI file cleaner for Windows that runs entirely on your PC. First 5,000 sign-ups pay $19.99 once.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f1ee; --card:#fff; --ink:#1e1e24; --soft:#55545c; --line:#d9d5ce;
+  --orange:#ff6a00; --orange-2:#ff773c; --blue:#3950e6; --dark:#312f2f; --peach:#ff9a62; --ok:#13763a;
+  --display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Geist","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);
+  background-image:radial-gradient(rgba(30,30,36,.085) .7px,transparent .8px);background-size:4px 4px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.soft{color:var(--soft)}
+.num{font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;padding:11px 18px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.orange{background:var(--orange-2);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* top */
+header{position:sticky;top:0;z-index:5;background:rgba(251,250,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:8px;font:700 21px var(--display);letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:22px;height:22px;fill:var(--orange)}
+.preview{background:#fff3c4;color:#5e4005;text-align:center;font-size:14px;padding:6px 12px}
+
+/* hero */
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.hero h1{font-size:clamp(44px,7.2vw,86px)}
+.hero .lead{font-size:20px;margin-top:22px;max-width:30em}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:15px;color:var(--soft)}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+
+/* offer card */
+.offer{background:var(--card);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 18px 50px rgba(30,30,36,.08)}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price b{font:600 54px/1 var(--display);letter-spacing:-.04em}
+.price s{font:500 22px var(--display);color:var(--soft)}
+.price small{font-size:15px;color:var(--soft);width:100%}
+.counter{display:flex;flex-direction:column;gap:8px}
+.counter .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.counter .left{font:600 26px var(--display);letter-spacing:-.03em}
+.bar{height:14px;border-radius:3px;background:#ece9e4;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--orange);background-image:radial-gradient(rgba(255,255,255,.22) .8px,transparent .9px);background-size:5px 5px;transition:width .8s ease}
+form{display:flex;flex-direction:column;gap:10px}
+.field{display:flex;gap:8px;background:var(--bg);border-radius:8px;padding:6px}
+.field input{flex:1;min-width:0;border:0;background:transparent;padding:8px 10px;font-size:17px;outline:none}
+.field:focus-within{outline:3px solid var(--blue);outline-offset:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{font-size:14px;color:var(--soft)}
+.msg{font-size:15px;min-height:1.2em}
+.msg.err{color:#b42318}
+.done{display:flex;flex-direction:column;gap:10px}
+.done h3{font-size:30px}
+.done .pos{font:600 64px/1 var(--display);letter-spacing:-.04em;color:var(--orange)}
+
+/* example blocks */
+section{padding:48px 0}
+.sec-h{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.sec-p{font-size:19px;max-width:36em;margin-bottom:28px}
+.blocks{display:flex;min-height:190px;border-radius:6px;overflow:hidden}
+.block{padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;min-width:0;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.14) .8px,transparent .9px);background-size:5px 5px}
+.block b{font:600 clamp(26px,4vw,44px)/1 var(--display);letter-spacing:-.03em}
+.block span{font-size:14px;line-height:1.3}
+.caption{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* steps list */
+.list{border-top:2px solid var(--ink)}
+.item{border-bottom:2px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:70px 1fr 44px;gap:18px;align-items:center}
+.item .n{font:600 34px var(--display);color:var(--orange)}
+.item h3{font-size:clamp(24px,3.2vw,34px)}
+.item p{color:var(--soft);margin-top:6px;max-width:40em}
+.arrow{width:40px;height:40px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px}
+
+/* privacy */
+.dark{background:var(--ink);color:#f3f1ee;border-radius:10px;padding:40px 32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.dark h2{font-size:clamp(34px,4.6vw,54px)}
+.dark ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.dark li{padding-left:28px;position:relative}
+.dark li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+
+/* faq */
+details{border-bottom:2px solid var(--ink);padding:18px 0}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;font:600 22px var(--display);letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--soft);max-width:44em}
+
+.final{text-align:center;padding:64px 0}
+.final h2{font-size:clamp(38px,6vw,68px);margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-direction:column;gap:8px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:32px;gap:28px}
+  .dark{grid-template-columns:1fr;padding:28px 22px}
+  .item{grid-template-columns:44px 1fr;gap:12px}
+  .item .arrow{display:none}
+  .item .n{font-size:26px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .field{flex-direction:column}
+  .field .btn{justify-content:center}
+  .blocks{flex-wrap:wrap}
+  .block{flex:1 1 45%!important;min-height:92px}
+  .hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<div class="preview" id="preview" hidden>Preview mode: sign-ups are saved only in this browser, not on a server.</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="6" cy="11" rx="3.4" ry="5.6" transform="rotate(25 6 11)"/><circle cx="12.6" cy="6" r="2.1"/><circle cx="15.2" cy="2.6" r="1.3"/></svg><span data-name>Winnow</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><i></i>Coming soon for Windows 10 &amp; 11</span>
+      <h1>Disk full?<br>Keep the good.<br>Clear the rest.</h1>
+      <p class="lead"><span data-name>Winnow</span> scans your PC, explains your old files in plain words, and deletes only what you approve. No more opening folders one by one.</p>
+      <div class="trust"><span>Runs on your PC</span><span>No account</span><span>Nothing deleted without your yes</span></div>
+    </div>
+
+    <div class="offer" id="reserve">
+      <div class="price">
+        <b data-early>$19.99</b><s data-regular>$24.99</s>
+        <small>Pre-order once now and use it free when it launches. Only for the first <span data-limit>5,000</span> people. No subscription.</small>
+      </div>
+
+      <div class="counter" aria-live="polite">
+        <div class="row"><span class="left num" id="left">— spots left</span><span class="soft num" id="taken"></span></div>
+        <div class="bar" role="progressbar" aria-label="Early spots taken" aria-valuemin="0" id="bar"><div></div></div>
+      </div>
+
+      <form id="form" novalidate>
+        <label for="email" class="note">Your email</label>
+        <div class="field">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <button class="btn orange" type="submit" id="submit">Pre-order</button>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input id="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="note">Secure checkout by Paddle. Full refund any time before launch. We email you the download the day it's ready.</p>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <p class="soft" id="doneKicker">Pre-order confirmed</p>
+        <span class="pos num" id="pos"></span>
+        <h3 id="doneTitle"></h3>
+        <p class="soft" id="doneText"></p>
+        <button class="btn dark" type="button" id="share">Copy link to share</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec-h">One page.<br>Not a thousand folders.</h2>
+      <p class="sec-p">Instead of a list of files, you get a short summary: what each pile is, how big it is, and whether it can be downloaded again.</p>
+      <div class="blocks" role="img" aria-label="Example: 21.8 GB movies, 14.2 GB game folders, 7.4 GB old installers, 7.1 GB duplicates and zips">
+        <div class="block" style="flex:21.8;background-color:var(--blue)"><b class="num">21.8</b><span>GB · Movies and series</span></div>
+        <div class="block" style="flex:14.2;background-color:var(--orange)"><b class="num">14.2</b><span>GB · Old game folders</span></div>
+        <div class="block" style="flex:7.4;background-color:var(--dark)"><b class="num">7.4</b><span>GB · Old installers</span></div>
+        <div class="block" style="flex:7.1;background-color:var(--peach);color:var(--ink)"><b class="num">7.1</b><span>GB · Duplicates and zips</span></div>
+      </div>
+      <p class="caption">Example summary with sample numbers. Your results depend on your PC.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec-h">How it works</h2>
+      <div class="list">
+        <div class="item"><span class="n">01</span><div><h3>It scans your files</h3><p>Only the files you added. Windows and your installed programs are never touched.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+        <div class="item"><span class="n">02</span><div><h3>You read or listen to the summary</h3><p>Old installers, duplicates, movies, games, all explained in plain English. Personal photos and documents are kept separate.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+        <div class="item"><span class="n">03</span><div><h3>You decide what goes</h3><p>Click or just say “keep the movies, delete the rest.” You see the final list before anything is deleted.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="dark">
+        <h2>Your files never leave your PC.</h2>
+        <ul>
+          <li>The AI runs on your own computer. No cloud, no upload.</li>
+          <li>No sign-up inside the app.</li>
+          <li>Notifications stay on your PC.</li>
+          <li>Nothing is pre-selected and nothing is deleted without your final yes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec-h">Questions</h2>
+      <details><summary>Do I pay now?</summary><p>Yes, <span data-early>$19.99</span> once. When the app launches you download it and use it with no further payment. After the first <span data-limit>5,000</span> pre-orders the price is <span data-regular>$24.99</span>.</p></details>
+      <details><summary>When does it launch?</summary><p>We are building it now and aim for early 2027. Pre-order customers get the download first, by email.</p></details>
+      <details><summary>What if it's late, or I change my mind?</summary><p>You can get a full refund any time before launch, no questions asked. See the <a href="refund.html">refund policy</a>.</p></details>
+      <details><summary>Is it really a one-time payment?</summary><p>Yes. No subscription and no renewal.</p></details>
+      <details><summary>Which PCs will it run on?</summary><p>Windows 10 and 11. PCs with 8 GB of RAM or more get the full AI summary. PCs with 4 GB get a lighter mode with the same scan and safety.</p></details>
+      <details><summary>Can it delete something important by mistake?</summary><p>It never deletes on its own. Photos, documents and code are always kept separate, and you check the final list before anything is removed.</p></details>
+      <details><summary>Who handles the payment?</summary><p>Paddle.com is our reseller and Merchant of Record. Your card details go to Paddle, never to us.</p></details>
+      <details><summary>What do you do with my email?</summary><p>We use it only to deliver your pre-order and tell you about the launch. We never sell it. <span id="contactLine">You can ask us to delete it at any time.</span> See the <a href="privacy.html">privacy notice</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Stop putting off<br>the cleanup.</h2>
+      <a class="btn orange" href="#reserve">Pre-order for <span data-early>$19.99</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="privacy.html">Privacy notice</a></p>
+    <p><span data-name>Winnow</span> is in development. Features may change before launch. Orders are processed by Paddle.com, our Merchant of Record.</p>
+    <p>Windows is a trademark of Microsoft Corporation.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const C = window.WINNOW || {};
+const LIMIT = C.earlyLimit || 5000;
+const DB = !!(C.supabaseUrl && C.supabaseAnonKey);
+const PAY = !!(C.paddleClientToken && C.paddlePriceId);
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("en-US");
+const EARLY = C.priceEarly || "$19.99";
+
+/* fill text from config */
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = C.name || "Winnow");
+document.querySelectorAll("[data-early]").forEach(e => e.textContent = EARLY);
+document.querySelectorAll("[data-regular]").forEach(e => e.textContent = C.priceRegular || "$24.99");
+document.querySelectorAll("[data-limit]").forEach(e => e.textContent = fmt(LIMIT));
+if(C.name) document.title = `${C.name} — Pre-order for ${EARLY}`;
+if(C.contactEmail){ const a = document.createElement("a"); a.href = "mailto:" + C.contactEmail; a.textContent = C.contactEmail;
+  $("contactLine").textContent = "To delete it at any time, write to "; $("contactLine").append(a, "."); }
+if(!DB || !PAY || C.paddleEnvironment === "sandbox"){
+  $("preview").hidden = false;
+  $("preview").textContent = !PAY ? "Preview mode: checkout is simulated. No money is charged and nothing is saved on a server."
+    : "Test mode (Paddle sandbox): use Paddle's test card. No real money is charged.";
+}
+
+/* ---------- data: Supabase when configured, this browser otherwise ---------- */
+async function rpc(fn, body){
+  const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/${fn}`, {
+    method:"POST",
+    headers: Object.assign({ "apikey":C.supabaseAnonKey, "Content-Type":"application/json" },
+      C.supabaseAnonKey.startsWith("eyJ") ? { "Authorization":`Bearer ${C.supabaseAnonKey}` } : {}),   // new sb_publishable_ keys go in apikey only
+    body: JSON.stringify(body || {})
+  });
+  const data = await r.json().catch(() => null);
+  if(!r.ok) throw new Error((data && data.message) || "request_failed");
+  return data;
+}
+const store = {
+  read(){ try { return JSON.parse(localStorage.getItem("winnow-preview-orders") || "[]"); } catch { return []; } },
+  write(v){ try { localStorage.setItem("winnow-preview-orders", JSON.stringify(v)); } catch {} }
+};
+const api = DB ? {
+  stats: () => rpc("waitlist_stats"),
+  lead: (email, source) => rpc("join_waitlist", { p_email: email, p_source: source }),
+  status: txn => rpc("preorder_status", { p_transaction_id: txn })
+} : {
+  async stats(){ return { taken: store.read().length, limit: LIMIT }; },
+  async lead(){ return {}; },
+  async status(txn){ const i = store.read().indexOf(txn); return i < 0 ? { found:false } : { found:true, status:"paid", position:i + 1, limit:LIMIT }; }
+};
+
+/* ---------- counter ---------- */
+let full = false;
+function paint(s){
+  const taken = Number(s.taken) || 0, limit = Number(s.limit) || LIMIT, left = Math.max(0, limit - taken);
+  full = !left;
+  $("left").textContent = left ? `${fmt(left)} early spots left` : "Early spots are gone";
+  $("taken").textContent = `${fmt(Math.min(taken, limit))} of ${fmt(limit)} pre-ordered`;
+  $("bar").setAttribute("aria-valuemax", limit);
+  $("bar").setAttribute("aria-valuenow", Math.min(taken, limit));
+  $("bar").firstElementChild.style.width = Math.min(100, taken / limit * 100) + "%";
+  if(!$("submit").disabled) $("submit").textContent = full ? "Join the launch list" : `Pre-order for ${EARLY}`;
+}
+async function refresh(){ try { paint(await api.stats()); } catch { $("left").textContent = "Early spots are open"; $("taken").textContent = ""; } }
+refresh();
+setInterval(() => { if(!document.hidden) refresh(); }, 30000);
+
+/* optional ?ref= tag to know which reel sent the visitor; no other tracking */
+const source = (new URLSearchParams(location.search).get("ref") || "").replace(/[^\w-]/g, "").slice(0, 40) || null;
+
+/* ---------- after payment ---------- */
+function showDone(kicker, title, text){
+  $("doneKicker").textContent = kicker; $("doneTitle").textContent = title; $("doneText").textContent = text;
+  $("form").hidden = true; $("done").hidden = false;
+}
+async function confirmPaid(txn, email){
+  $("pos").textContent = "…";
+  showDone("Payment received", "Confirming your spot…", "This takes a few seconds.");
+  for(let i = 0; i < 10; i++){
+    try {
+      const s = await api.status(txn);
+      if(s.found){
+        $("pos").textContent = "#" + fmt(s.position);
+        showDone("Pre-order confirmed", s.position <= LIMIT ? `You got the ${EARLY} early price.` : "Your pre-order is confirmed.",
+          `We'll email the download to ${email} on launch day. No further payment.`);
+        refresh(); return;
+      }
+    } catch {}
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  $("pos").textContent = "✓";
+  showDone("Payment received", "Your pre-order is paid.", `Paddle has emailed your receipt to ${email}. Your spot number will appear here shortly.`);
+}
+
+/* ---------- checkout: Paddle when configured, simulated otherwise ---------- */
+let pendingEmail = "";
+function loadPaddle(){
+  return new Promise((ok, fail) => {
+    if(window.Paddle) return ok();
+    const s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload = () => {
+      if(C.paddleEnvironment === "sandbox") Paddle.Environment.set("sandbox");
+      Paddle.Initialize({ token: C.paddleClientToken, eventCallback: e => {
+        if(e.name === "checkout.completed"){ const txn = e.data && e.data.transaction_id; setTimeout(() => Paddle.Checkout.close(), 1200); if(txn) confirmPaid(txn, pendingEmail); }
+      }});
+      ok();
+    };
+    s.onerror = () => fail(new Error("paddle_load_failed"));
+    document.head.appendChild(s);
+  });
+}
+async function checkout(email){
+  pendingEmail = email;
+  if(PAY){
+    await loadPaddle();
+    Paddle.Checkout.open({
+      items: [{ priceId: C.paddlePriceId, quantity: 1 }],
+      customer: { email },
+      customData: { email, source: source || "" },
+      settings: { displayMode: "overlay", theme: "light", allowLogout: false }
+    });
+    return;
+  }
+  /* preview: pretend the payment went through */
+  if(!confirm(`PREVIEW — no real payment.\n\nSimulate paying ${EARLY} for ${email}?`)) return;
+  const list = store.read(), txn = "txn_preview_" + list.length;
+  list.push(txn); store.write(list);
+  confirmPaid(txn, email);
+}
+
+/* ---------- form ---------- */
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("msg"), btn = $("submit"), email = $("email").value.trim();
+  msg.className = "msg"; msg.textContent = "";
+  if($("website").value) return;                                   // bots fill hidden fields
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){ msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; $("email").focus(); return; }
+  btn.disabled = true; btn.textContent = "Opening checkout…";
+  try {
+    if(full){
+      await api.lead(email, source);
+      $("pos").textContent = "✓";
+      showDone("You're on the list", "The early spots are taken.", `We'll email ${email} when ${C.name || "Winnow"} launches at ${C.priceRegular || "$24.99"}.`);
+      return;
+    }
+    api.lead(email, source).catch(() => {});                       // keep the email even if checkout is closed
+    await checkout(email);
+  } catch(err) {
+    msg.className = "msg err";
+    msg.textContent = /invalid_email/.test(err.message) ? "Please enter a valid email address." : "Checkout could not open. Please try again in a moment.";
+  } finally { btn.disabled = false; btn.textContent = full ? "Join the launch list" : `Pre-order for ${EARLY}`; }
+});
+
+$("share").addEventListener("click", async () => {
+  const url = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(url); $("share").textContent = "Link copied"; }
+  catch { $("share").textContent = url; }
+});
+</script>
+</body>
+</html>
