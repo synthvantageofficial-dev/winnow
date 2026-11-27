@@ -11,7 +11,8 @@ window.WINNOW = {
   supabaseUrl: "https://gqeodlaqfmowtxxviidt.supabase.co",            // project "winnow-landing"
   supabaseAnonKey: "sb_publishable_0EtiQ8daw5Oj7dNIzy5TiQ_vIeTFrpH",   // public publishable key (safe in a web page)
 
-  paddleEnvironment: "sandbox",  // "sandbox" for testing, "production" when approved
-  paddleClientToken: "test_18977a8a0991e2241b3a3e388a5",   // SANDBOX client-side token; replace with live_... later
-  paddlePriceId: "pri_01m8dy12vdtthkgm59ezz0tmsj"   // SANDBOX $19.99 early-bird price (pri_...); replace with the live price later
+  // LIVE (real money). Sandbox values for testing: token test_18977a8a0991e2241b3a3e388a5, price pri_01m8dy12vdtthkgm59ezz0tmsj
+  paddleEnvironment: "production",
+  paddleClientToken: "live_0129bbb84ab3d06c938c93c969e",   // public client-side token (safe in a web page)
+  paddlePriceId: "pri_01m8e4c3v6fbkc4jyaw8pasns2"          // $19.99 one-time early-bird price
 };
