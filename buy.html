@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnow — Get your licence</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f1ee; --card:#fff; --ink:#1e1e24; --soft:#55545c; --line:#d9d5ce;
+  --orange:#ff6a00; --orange-2:#ff773c; --blue:#3950e6; --dark:#312f2f; --ok:#13763a; --bad:#b3261e;
+  --display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Geist","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);min-height:100vh;
+  background-image:radial-gradient(rgba(30,30,36,.085) .7px,transparent .8px);background-size:4px 4px}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:1px solid var(--line);background:rgba(251,250,249,.92)}
+header div{max-width:560px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font:700 21px var(--display);letter-spacing:-.02em;text-decoration:none;color:inherit}
+.brand svg{width:22px;height:22px;fill:var(--orange)}
+main{max-width:560px;margin:40px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px}
+h1{font-size:36px;margin-bottom:12px}
+.soft{color:var(--soft)}
+.price{display:flex;align-items:baseline;gap:12px;margin:22px 0 6px}
+.price b{font:600 54px/1 var(--display);letter-spacing:-.04em}
+.price s{font:500 22px var(--display);color:var(--soft)}
+.list{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:6px}
+.list li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:13px 22px;font:500 17px var(--body);cursor:pointer;width:100%}
+.btn.orange{background:var(--orange-2);color:#fff}
+.btn.dark{background:var(--dark);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.msg{font-size:15px;margin-top:12px;min-height:1.2em}
+.msg.bad{color:var(--bad)}
+.key{font:600 22px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.02em;background:#f6f4f1;border:1px dashed var(--line);border-radius:8px;padding:16px;text-align:center;margin:18px 0 12px;word-break:break-all;user-select:all}
+.ok{color:var(--ok);font-weight:600}
+.test{background:#fff3c4;color:#5e4005;text-align:center;font-size:14px;padding:6px 12px}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="test" id="test" hidden>Test mode (Paddle sandbox): use Paddle's test card. No real money is charged.</div>
+<header><div><a class="brand" href="index.html"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="6" cy="11" rx="3.4" ry="5.6" transform="rotate(25 6 11)"/><circle cx="12.6" cy="6" r="2.1"/><circle cx="15.2" cy="2.6" r="1.3"/></svg><span>Winnow</span></a></div></header>
+
+<main>
+  <!-- step 1: buy -->
+  <section class="card" id="buy">
+    <h1>Unlock Winnow</h1>
+    <p class="soft">One payment. No subscription. Use it on up to 2 of your PCs.</p>
+    <div class="price"><b id="price">…</b><s id="was" hidden></s></div>
+    <p class="note" id="tierNote"></p>
+    <ul class="list">
+      <li>Full scan of your PC, every morning</li>
+      <li>Plain-words summary of what's taking space</li>
+      <li>Delete only what you approve (Recycle Bin first)</li>
+      <li>Everything runs on your PC. Your files never leave it.</li>
+    </ul>
+    <button class="btn orange" id="payBtn" disabled>Loading price…</button>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="note">Secure checkout by Paddle.com, our Merchant of Record. Your card details go to Paddle, never to us. <a href="refund.html">Refund policy</a>.</p>
+  </section>
+
+  <!-- step 2: waiting for the payment to be confirmed -->
+  <section class="card" id="wait" hidden>
+    <h1>Payment received</h1>
+    <p class="soft">Getting your licence key ready. This usually takes a few seconds…</p>
+    <p class="msg" id="waitMsg"></p>
+  </section>
+
+  <!-- step 3: the key -->
+  <section class="card" id="done" hidden>
+    <h1>You're all set</h1>
+    <p class="ok" id="fromApp" hidden>Go back to Winnow — it unlocks by itself in a few seconds.</p>
+    <p class="soft" style="margin-top:10px">Your licence key (keep it safe — you need it for your second PC or if you reinstall Windows):</p>
+    <div class="key" id="key"></div>
+    <button class="btn dark" id="copyBtn">Copy key</button>
+    <p class="note">In Winnow, choose <b>I have a licence key</b> and paste it. Paddle has also emailed your receipt.</p>
+  </section>
+</main>
+
+<script>
+const C = window.WINNOW || {};
+const FN = C.supabaseUrl + "/functions/v1/licence";
+const qs = new URLSearchParams(location.search);
+const SANDBOX = qs.get("sandbox") === "1";
+const SANDBOX_TOKEN = "test_18977a8a0991e2241b3a3e388a5", SANDBOX_PRICE = "pri_01m8dy12vdtthkgm59ezz0tmsj";
+const $ = id => document.getElementById(id);
+
+// The app opens this page with ?p=<random id> and later collects the key with the same id.
+// Opened directly from the website: make our own id so we can still show the key here.
+function newId(){ const b = new Uint8Array(18); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2,"0")).join(""); }
+let fromApp = /^[A-Za-z0-9_-]{16,100}$/.test(qs.get("p") || "");
+const pendingId = fromApp ? qs.get("p") : (sessionStorage.getItem("winnowPending") || newId());
+sessionStorage.setItem("winnowPending", pendingId);
+
+async function call(body){
+  const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: C.supabaseAnonKey }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+let priceId = "";
+async function loadPrice(){
+  try{
+    const p = await call({ action: "price" });
+    $("price").textContent = p.price;
+    if(p.tier === "early"){
+      $("was").textContent = C.priceRegular || "$24.99"; $("was").hidden = false;
+      const left = Math.max(0, p.limit - p.sold);
+      $("tierNote").textContent = `Early price for the first ${p.limit.toLocaleString()} licences — ${left.toLocaleString()} left.`;
+    }
+    priceId = SANDBOX ? SANDBOX_PRICE : p.priceId;
+    if(!p.available || !priceId){ $("payBtn").textContent = "Not available right now"; $("msg").textContent = "Sales are paused for a moment. Please try again later."; return; }
+    $("payBtn").textContent = `Buy for ${p.price}`; $("payBtn").disabled = false;
+  }catch{
+    $("payBtn").textContent = "Couldn't load the price"; $("msg").className = "msg bad"; $("msg").textContent = "Check your internet connection and reload this page.";
+  }
+}
+
+function loadPaddle(){
+  return new Promise((ok, fail) => {
+    if(window.Paddle) return ok();
+    const s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload = () => {
+      if(SANDBOX) Paddle.Environment.set("sandbox");
+      Paddle.Initialize({ token: SANDBOX ? SANDBOX_TOKEN : C.paddleClientToken, eventCallback: e => {
+        if(e.name === "checkout.completed"){ setTimeout(() => Paddle.Checkout.close(), 1200); waitForKey(); }
+      }});
+      ok();
+    };
+    s.onerror = () => fail(new Error("paddle_load_failed"));
+    document.head.appendChild(s);
+  });
+}
+
+$("payBtn").onclick = async () => {
+  $("payBtn").disabled = true; $("msg").textContent = "";
+  try{
+    await loadPaddle();
+    Paddle.Checkout.open({
+      items: [{ priceId, quantity: 1 }],
+      customData: { kind: "app", pending_id: pendingId, source: fromApp ? "app" : "web" },
+      settings: { displayMode: "overlay", theme: "light", allowLogout: false }
+    });
+  }catch{
+    $("msg").className = "msg bad"; $("msg").textContent = "Couldn't open the checkout. Please reload and try again.";
+  }
+  $("payBtn").disabled = false;
+};
+
+async function waitForKey(){
+  $("buy").hidden = true; $("wait").hidden = false;
+  for(let i = 0; i < 90; i++){                       // up to ~3 minutes
+    try{
+      const r = await call({ action: "claim", pendingId });
+      if(r.found){ return showKey(r.key); }
+    }catch{}
+    if(i === 15) $("waitMsg").textContent = "Still waiting for Paddle to confirm. You can keep this page open.";
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  $("waitMsg").className = "msg bad";
+  $("waitMsg").textContent = `This is taking longer than usual. Your payment is safe. Email ${C.contactEmail} with your Paddle receipt and we'll send your key.`;
+}
+
+function showKey(key){
+  sessionStorage.removeItem("winnowPending");
+  $("wait").hidden = true; $("done").hidden = false;
+  $("key").textContent = key; $("fromApp").hidden = !fromApp;
+}
+$("copyBtn").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("key").textContent); $("copyBtn").textContent = "Copied ✓"; }catch{}
+};
+
+if(SANDBOX) $("test").hidden = false;
+loadPrice();
+// Came back after paying (page reloaded)? Pick the key up.
+call({ action: "claim", pendingId }).then(r => { if(r.found) showKey(r.key); }).catch(() => {});
+</script>
+</body>
+</html>
