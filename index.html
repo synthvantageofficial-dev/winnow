@@ -107,11 +107,60 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-weight:500}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--soft);max-width:44em}
+.sizes{list-style:none;margin:12px 0 2px;padding:0;max-width:34em;display:flex;flex-direction:column;gap:6px}
+.sizes li{display:flex;justify-content:space-between;gap:14px;color:var(--soft);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.sizes b{color:var(--ink);font-weight:600;white-space:nowrap}
 
 .final{text-align:center;padding:64px 0}
 .final h2{font-size:clamp(38px,6vw,68px);margin-bottom:24px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-direction:column;gap:8px}
+
+/* before/after demo (animated mock of the app, sample numbers) */
+.demo{margin-top:30px;background:var(--card);border-radius:10px;box-shadow:0 18px 50px rgba(30,30,36,.08);overflow:hidden;max-width:560px}
+.demo-top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:600 14px var(--display)}
+.demo-top svg{width:14px;height:14px;fill:var(--orange)}
+.demo-top .tag{margin-left:auto;font:500 12px var(--body);color:var(--soft);background:var(--bg);border-radius:99px;padding:2px 9px}
+.demo-body{padding:16px 16px 14px;position:relative}
+.disk{display:flex;flex-direction:column;gap:6px}
+.disk .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.disk .free{font:600 22px var(--display);letter-spacing:-.02em}
+.disk .free.low{color:#b42318}.disk .free.ok{color:var(--ok)}
+.dbar{height:12px;border-radius:3px;background:#ece9e4;overflow:hidden}
+.dbar div{height:100%;background:#d4462f;transition:width 1.4s ease,background-color 1.4s ease}
+.dbar.after div{background:var(--ok)}
+.stage{margin-top:14px;font-size:14px;min-height:336px;display:flex;flex-direction:column}
+.stage>.scanline,.stage>.freed{margin:auto 0}
+.scanline{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.scanline .sp{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--orange);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rows{display:flex;flex-direction:column;gap:6px}
+.r{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:7px 9px;border-radius:6px;background:var(--bg);opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease,background-color .3s ease}
+.r.in{opacity:1;transform:none}
+.r .box{width:18px;height:18px;border-radius:4px;border:2px solid #b9b4ac;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;transition:background-color .2s,border-color .2s}
+.r.on{background:#fff1e6}
+.r.on .box{background:var(--orange-2);border-color:var(--orange-2)}
+.r.on .box::after{content:"✓"}
+.r b{font-weight:600}
+.r small{display:block;color:var(--soft);font-size:12.5px;line-height:1.3}
+.r .gb{font:600 15px var(--display);font-variant-numeric:tabular-nums}
+.r.lock .box{border-style:dashed}
+.ask{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;opacity:0;transition:opacity .35s}
+.ask.in{opacity:1}
+.ask .q{font-size:14px}
+.ask .yes{background:var(--dark);color:#fff;border-radius:6px;padding:7px 14px;font-weight:500;font-size:14px;transition:transform .15s,background-color .2s}
+.ask .yes.press{transform:scale(.94);background:var(--orange-2)}
+.said{display:inline-block;align-self:flex-start;margin-top:8px;background:var(--blue);color:#fff;border-radius:14px 14px 14px 4px;padding:5px 12px;font-size:14px;opacity:0;transition:opacity .3s}
+.said.in{opacity:1}
+.freed{text-align:center;padding:0 0 6px}
+.freed b{display:block;font:600 46px/1 var(--display);letter-spacing:-.04em;color:var(--ok)}
+.freed span{color:var(--soft);font-size:14px}
+.steps{display:flex;gap:4px;padding:0 16px 14px;list-style:none;margin:0}
+.steps li{flex:1;font-size:12px;color:var(--soft);border-top:3px solid #e4e0da;padding-top:6px;transition:border-color .3s,color .3s}
+.steps li.on{border-color:var(--orange);color:var(--ink);font-weight:500}
+.demo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px 12px;font-size:12.5px;color:var(--soft)}
+.demo-foot button{background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.r,.ask,.said,.dbar div{transition:none}.scanline .sp{animation:none}}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-top:32px;gap:28px}
@@ -149,6 +198,19 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
       <h1>Disk full?<br>Keep the good.<br>Clear the rest.</h1>
       <p class="lead"><span data-name>Winnow</span> scans your PC, explains your old files in plain words, and deletes only what you approve. No more opening folders one by one.</p>
       <div class="trust"><span>Runs on your PC</span><span>No account</span><span>Nothing deleted without your yes</span></div>
+      <figure class="demo" id="demo" aria-label="Demo: Winnow scans, explains, waits for your yes, then frees space">
+        <div class="demo-top"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="6" cy="11" rx="3.4" ry="5.6" transform="rotate(25 6 11)"/><circle cx="12.6" cy="6" r="2.1"/><circle cx="15.2" cy="2.6" r="1.3"/></svg><span data-name>Winnow</span><span class="tag" id="dTag">Before</span></div>
+        <div class="demo-body" aria-live="off">
+          <div class="disk">
+            <div class="row"><span>Local Disk (C:)</span><span class="free num low" id="dFree">9.6 GB free</span></div>
+            <div class="dbar" id="dBar"><div style="width:98%"></div></div>
+            <div class="row soft"><span>of 476 GB</span><span id="dUsed" class="num">98% full</span></div>
+          </div>
+          <div class="stage" id="dStage"></div>
+        </div>
+        <ol class="steps" id="dSteps"><li>Scan</li><li>Read</li><li>Choose</li><li>Your yes</li><li>Freed</li></ol>
+        <figcaption class="demo-foot"><span>Demo with sample numbers. Your results depend on your PC.</span><button type="button" id="dPlay">Pause</button></figcaption>
+      </figure>
     </div>
 
     <div class="offer" id="reserve">
@@ -171,6 +233,7 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
         <div class="hp" aria-hidden="true"><label>Leave empty <input id="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="msg" id="msg" role="status"></p>
         <p class="note">Secure checkout by Paddle. Full refund any time before launch. We email you the download the day it's ready.</p>
+        <p class="note">Download about 640 MB, because the AI runs on your PC. <a href="#size">What's inside?</a></p>
       </form>
 
       <div class="done" id="done" hidden>
@@ -229,6 +292,14 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
       <details><summary>When does it launch?</summary><p>We are building it now and aim for early 2027. Pre-order customers get the download first, by email.</p></details>
       <details><summary>What if it's late, or I change my mind?</summary><p>You can get a full refund any time before launch, no questions asked. See the <a href="refund.html">refund policy</a>.</p></details>
       <details><summary>Is it really a one-time payment?</summary><p>Yes. No subscription and no renewal.</p></details>
+      <details id="size"><summary>Why is the download about 640 MB?</summary><p>Because the AI runs on your own PC, not in the cloud. Your files are never uploaded, and Winnow works offline. The download is packed; installed, Winnow takes about 750 MB:</p>
+        <ul class="sizes">
+          <li><span>The AI that reads your files and writes the summary</span><b class="num">380 MB</b></li>
+          <li><span>Speech-to-text, so you can just talk to it</span><b class="num">190 MB</b></li>
+          <li><span>The voice that reads the summary aloud</span><b class="num">115 MB</b></li>
+          <li><span>The engine that runs them on your PC</span><b class="num">50 MB</b></li>
+        </ul>
+        <p>Later, only if your disk has room to spare (at least 5 GB left over), Winnow quietly adds sharper versions of these models (about 3.4 GB). On a full disk it waits.</p></details>
       <details><summary>Which PCs will it run on?</summary><p>Windows 10 and 11. PCs with 8 GB of RAM or more get the full AI summary. PCs with 4 GB get a lighter mode with the same scan and safety.</p></details>
       <details><summary>Can it delete something important by mistake?</summary><p>It never deletes on its own. Photos, documents and code are always kept separate, and you check the final list before anything is removed.</p></details>
       <details><summary>Who handles the payment?</summary><p>Paddle.com is our reseller and Merchant of Record. Your card details go to Paddle, never to us.</p></details>
@@ -404,6 +475,67 @@ $("form").addEventListener("submit", async e => {
     msg.textContent = /invalid_email/.test(err.message) ? "Please enter a valid email address." : "Checkout could not open. Please try again in a moment.";
   } finally { btn.disabled = false; btn.textContent = full ? "Join the launch list" : `Pre-order for ${EARLY}`; }
 });
+
+/* ---------- before/after demo (sample numbers; loops; pausable) ---------- */
+(function(){
+  const stage = $("dStage"), steps = [...$("dSteps").children], bar = $("dBar"), play = $("dPlay");
+  const ROWS = [
+    ["Old installers", "Setup files. You can download them again.", "7.4", true],
+    ["Old game folders", "Not played for 8 months.", "14.2", true],
+    ["Duplicates and zips", "Same files twice.", "7.1", true],
+    ["Movies and series", "You choose which ones go.", "21.8", false],
+    ["Photos and documents", "Always kept apart. Never chosen for you.", "", false, true]
+  ];
+  let timers = [], paused = false;
+  const later = (ms, f) => timers.push(setTimeout(f, ms));
+  const step = n => steps.forEach((li, i) => li.classList.toggle("on", i === n));
+  const disk = (free, pct, after) => {
+    $("dFree").textContent = free + " GB free";
+    $("dFree").className = "free num " + (after ? "ok" : "low");
+    $("dUsed").textContent = pct + "% full";
+    bar.classList.toggle("after", after);
+    bar.firstElementChild.style.width = pct + "%";
+    $("dTag").textContent = after ? "After" : "Before";
+  };
+  function run(){
+    timers.forEach(clearTimeout); timers = [];
+    disk("9.6", 98, false); step(0);
+    stage.innerHTML = '<div class="scanline"><span class="sp"></span><span>Scanning your files… <b class="num" id="dCount">0</b> checked</span></div>';
+    let n = 0; const tick = setInterval(() => { n += 23117; const c = $("dCount"); if(c) c.textContent = fmt(Math.min(n, 412880)); if(n >= 412880) clearInterval(tick); }, 90);
+    timers.push(tick);
+    later(2400, () => {
+      step(1);
+      stage.innerHTML = '<div class="rows">' + ROWS.map(r => `<div class="r${r[4] ? " lock" : ""}"><span class="box"></span><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="gb">${r[2] ? r[2] + " GB" : ""}</span></div>`).join("") +
+        '</div><div class="ask" id="dAsk"><span class="q">Delete <b class="num" id="dSel">0.0</b> GB permanently?</span><span class="yes" id="dYes">Yes, delete</span></div><span class="said" id="dSaid">“Yes, delete them”</span>';
+      [...stage.querySelectorAll(".r")].forEach((r, i) => later(150 + i * 260, () => r.classList.add("in")));
+    });
+    later(4600, () => {
+      step(2);
+      let sel = 0;
+      [...stage.querySelectorAll(".r")].forEach((r, i) => { if(ROWS[i][3]) later(i * 520, () => { r.classList.add("on"); sel += Number(ROWS[i][2]); $("dSel").textContent = sel.toFixed(1); }); });
+      later(1700, () => $("dAsk").classList.add("in"));
+    });
+    later(7600, () => { step(3); $("dSaid").classList.add("in"); later(500, () => $("dYes").classList.add("press")); });
+    later(9300, () => {
+      step(4);
+      stage.innerHTML = '<div class="freed"><b class="num">28.7 GB</b><span>freed. Movies, photos and documents kept.</span></div>';
+      disk("38.3", 92, true);
+    });
+    later(13800, () => { if(!paused) run(); });
+  }
+  play.addEventListener("click", () => {
+    paused = !paused; play.textContent = paused ? "Play" : "Pause";
+    if(paused){ timers.forEach(clearTimeout); timers = []; } else run();
+  });
+  /* people who asked for less motion see it only when they press Play */
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ paused = true; play.textContent = "Play"; step(4); disk("38.3", 92, true);
+    stage.innerHTML = '<div class="freed"><b class="num">28.7 GB</b><span>freed after your yes. Press Play to see how.</span></div>'; }
+  else run();
+})();
+
+/* "What's inside?" opens the size answer */
+document.querySelectorAll('a[href="#size"]').forEach(a => a.addEventListener("click", () => { $("size").open = true; }));
+if(location.hash === "#size") $("size").open = true;
 
 $("share").addEventListener("click", async () => {
   const url = location.origin + location.pathname;
