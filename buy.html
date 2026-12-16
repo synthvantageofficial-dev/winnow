@@ -84,7 +84,7 @@ h1{font-size:36px;margin-bottom:12px}
     <p class="soft" style="margin-top:10px">Your licence key (keep it safe — you need it for your second PC or if you reinstall Windows):</p>
     <div class="key" id="key"></div>
     <button class="btn dark" id="copyBtn">Copy key</button>
-    <p class="note">In Winnow, choose <b>I have a licence key</b> and paste it. Paddle has also emailed your receipt.</p>
+    <p class="note">In Winnow, choose <b>I have a licence key</b> and paste it. Paddle has also emailed your receipt; with its invoice number you can <a href="key.html">find this key again</a> any time.</p>
   </section>
 </main>
 
@@ -169,7 +169,7 @@ async function waitForKey(){
     await new Promise(r => setTimeout(r, 2000));
   }
   $("waitMsg").className = "msg bad";
-  $("waitMsg").textContent = `This is taking longer than usual. Your payment is safe. Email ${C.contactEmail} with your Paddle receipt and we'll send your key.`;
+  $("waitMsg").innerHTML = `This is taking longer than usual. Your payment is safe. When Paddle's receipt email arrives, get your key at <a href="key.html">Find my licence key</a>, or email ${C.contactEmail}.`;
 }
 
 function showKey(key){
