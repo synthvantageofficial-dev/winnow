@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C drive full? What is safe to delete in Windows 10 and 11 | Winnow</title>
+<meta name="description" content="Which files you can delete when your C drive is full, which ones need a second look, and which folders to leave alone. For Windows 10 and 11.">
+<link rel="canonical" href="https://getwinnow.onrender.com/c-drive-full.html">
+<meta property="og:title" content="C drive full? What is safe to delete.">
+<meta property="og:description" content="What you can delete, what needs a second look, and what to leave alone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header><div><a class="brand" href="index.html"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="6" cy="11" rx="3.4" ry="5.6" transform="rotate(25 6 11)"/><circle cx="12.6" cy="6" r="2.1"/><circle cx="15.2" cy="2.6" r="1.3"/></svg>Winnow</a></div></header>
+<main>
+<h1>C drive full? Here is what is safe to delete.</h1>
+<p class="lead">The question for every file is the same: if you delete it, can you get it back? This page sorts the usual suspects by that answer.</p>
+
+<h2>Start with these four</h2>
+<p><strong>1. Temporary files.</strong> Open <span class="path">Settings &gt; System &gt; Storage &gt; Temporary files</span>. Before you press Remove, look at the <span class="path">Downloads</span> line. That one is your own Downloads folder, so leave it unticked until you have looked inside.</p>
+<p><strong>2. The Downloads folder.</strong> Open it in File Explorer and sort by size. Old installers and videos you forgot usually sit at the top.</p>
+<p><strong>3. Programs and games.</strong> Open <span class="path">Settings &gt; Apps &gt; Installed apps</span> and sort by size. Uninstall from there, or from Steam or the game's own launcher.</p>
+<p><strong>4. OneDrive.</strong> Right-click a folder you rarely open and choose <span class="path">Free up space</span>. The files stay online and download again when you open them.</p>
+
+<h2>You can delete these</h2>
+<p>Windows or your browser makes them again, or you can download them again.</p>
+<table class="row">
+<tr><th>What</th><th>What happens</th></tr>
+<tr><td>Temporary files<small>In the Temporary files list</small></td><td>Programs make new ones. Restart the PC first, so nothing is still using them.</td></tr>
+<tr><td>Browser cache<small>In your browser's own settings</small></td><td>Pages load a little slower the first time. Choose cached images and files only, or you will be signed out of websites.</td></tr>
+<tr><td>Thumbnails<small>In the Temporary files list</small></td><td>Windows draws the small previews again.</td></tr>
+<tr><td>Windows Update Cleanup<small>In the Temporary files list</small></td><td>Removes old copies of updates. You can't uninstall those updates afterwards.</td></tr>
+<tr><td>Old installers<small>Files ending in .exe, .msi or .iso in Downloads</small></td><td>The installed program keeps working. Keep installers you paid for and can't download again.</td></tr>
+</table>
+
+<h2>Look first, then decide</h2>
+<p>Each of these can be right to delete, but something goes with it.</p>
+<table class="row">
+<tr><th>What</th><th>What you lose</th></tr>
+<tr><td>Recycle Bin<small>On the desktop</small></td><td>Everything in it, for good. Open it once before you empty it.</td></tr>
+<tr><td><a href="windows-old.html">Previous Windows installation(s)</a><small>In the Temporary files list</small></td><td>The way back to your older Windows version. Fine if the PC has run well since the upgrade.</td></tr>
+<tr><td>Games<small>In Steam or the launcher</small></td><td>Possibly your saved games. Not every game keeps them online.</td></tr>
+<tr><td>Files inside the OneDrive folder<small>In File Explorer</small></td><td>The online copy too, and the copy on your other devices. Use Free up space instead.</td></tr>
+<tr><td>Duplicate photos and videos<small>Anywhere</small></td><td>Nothing, if one good copy stays. Open both before you delete one.</td></tr>
+<tr><td>Phone backups<small>In iTunes or the Apple Devices app</small></td><td>Maybe the only copy of an old phone. Delete them inside the app, not in the folder.</td></tr>
+</table>
+
+<h2>Leave these alone</h2>
+<p>These folders look big and tempting. Deleting inside them by hand can break programs or Windows itself.</p>
+<table class="row">
+<tr><th>What</th><th>Why</th></tr>
+<tr><td>C:&#92;Windows&#92;WinSxS</td><td>Microsoft warns the PC might not start afterwards. Windows Update Cleanup is the safe way to shrink it.</td></tr>
+<tr><td>C:&#92;Windows&#92;Installer</td><td>Windows needs these files to update and uninstall your programs.</td></tr>
+<tr><td>Program Files</td><td>Uninstall the program in Settings instead.</td></tr>
+<tr><td>AppData and ProgramData</td><td>Your programs keep their settings there, and some of your data too.</td></tr>
+<tr><td>pagefile.sys</td><td>Windows uses it as extra memory and manages the size itself.</td></tr>
+</table>
+
+<h2>Still full?</h2>
+<p>Open <span class="path">Settings &gt; System &gt; Storage &gt; Show more categories</span>. If <span class="path">System &amp; reserved</span> is hundreds of GB, it isn't your files. Windows 11 had a bug that did this, and <a href="system-reserved-storage.html">this page shows how to check</a>.</p>
+
+<div class="app">
+<h2>Don't want to do this folder by folder?</h2>
+<p>I make Winnow, a Windows app that does this sorting for you. It scans every drive, explains each group of files in plain English, and says whether you could get it back. Nothing is ticked in advance, and nothing is deleted until you say yes.</p>
+<p>The download (671 MB) and overview scan cost nothing. The full summary and cleaning are $19.99, once. Winnow is new, so Windows may show a warning when you start the installer.</p>
+<a class="btn" href="index.html#get">See Winnow</a>
+</div>
+
+<p class="meta" style="margin-top:40px">Checked on 1 January 2027 against Microsoft's pages on <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">freeing up drive space</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder">the WinSxS folder</a> and <a href="https://support.microsoft.com/help/2667628">the Installer folder</a>.</p>
+</main>
+<footer><p><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="privacy.html">Privacy notice</a><br>Windows is a trademark of Microsoft Corporation. Winnow is not made by Microsoft.</p></footer>
+</body>
+</html>

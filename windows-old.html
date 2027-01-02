@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Windows.old, and can you delete it? | Winnow</title>
+<meta name="description" content="Windows.old is the copy of your previous Windows that stays after an upgrade. How to remove it safely, what you lose, and when to wait.">
+<link rel="canonical" href="https://getwinnow.onrender.com/windows-old.html">
+<meta property="og:title" content="What is Windows.old, and can you delete it?">
+<meta property="og:description" content="How to remove it safely, what you lose, and when to wait.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header><div><a class="brand" href="index.html"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="6" cy="11" rx="3.4" ry="5.6" transform="rotate(25 6 11)"/><circle cx="12.6" cy="6" r="2.1"/><circle cx="15.2" cy="2.6" r="1.3"/></svg>Winnow</a></div></header>
+<main>
+<h1>Windows.old: what it is, and how to delete it.</h1>
+<p class="lead">It's the copy of your previous Windows that stays on the C drive after an upgrade. You can remove it, but then you can't go back to the older version.</p>
+
+<h2>Do you need to do anything?</h2>
+<p>Often not. Windows deletes this folder by itself ten days after the upgrade. Remove it sooner only if you need the space now and the PC is running well.</p>
+
+<h2>Check two things first</h2>
+<p><strong>1. Is anything broken since the upgrade?</strong> If a program, the printer or the sound stopped working, keep the folder until that is sorted out. Going back needs it.</p>
+<p><strong>2. Is a file missing?</strong> Look in <span class="path">C:&#92;Windows.old&#92;Users</span>, in the folder with your old user name. If the file is there, copy it to Documents before you delete anything.</p>
+
+<h2>How to remove it</h2>
+<p><strong>1.</strong> Open <span class="path">Settings &gt; System &gt; Storage</span> and choose <span class="path">Temporary files</span>.</p>
+<p><strong>2.</strong> Tick <span class="path">Previous version of Windows</span>. Some PCs call it <span class="path">Previous Windows installation(s)</span>. The size is shown next to it.</p>
+<p><strong>3.</strong> Look at what else is ticked. <span class="path">Downloads</span> is your own folder, so untick it if you haven't checked it.</p>
+<p><strong>4.</strong> Press <span class="path">Remove files</span>. You need an administrator account.</p>
+<p>This can't be undone. Don't delete the folder by hand in File Explorer. Settings is the way Microsoft describes.</p>
+
+<h2>Want your old Windows back instead?</h2>
+<p>Open <span class="path">Settings &gt; System &gt; Recovery</span> and choose <span class="path">Go back</span>. In most cases you have ten days. Your personal files stay, but apps and drivers you installed after the upgrade are removed, and so are changes you made in Settings. If the button is missing, the ten days are probably over or the folder is gone.</p>
+
+<h2>Not in the list?</h2>
+<p>Then Windows has probably removed it already, and something else is filling the drive. Start with <a href="c-drive-full.html">what is safe to delete when the C drive is full</a>. If <span class="path">System &amp; reserved</span> is hundreds of GB, <a href="system-reserved-storage.html">check for this Windows 11 bug</a>.</p>
+
+<div class="app">
+<h2>Drive still full after that?</h2>
+<p>Old installers, second copies of videos and games nobody plays are the next places to look. I make Winnow, a Windows app that scans every drive, explains each group of files in plain English, and says whether you could get it back. Nothing is ticked in advance, and nothing is deleted until you say yes. Winnow shows you Windows.old but doesn't delete it. That one is a job for Windows Settings.</p>
+<p>The download (671 MB) and overview scan cost nothing. The full summary and cleaning are $19.99, once. Winnow is new, so Windows may show a warning when you start the installer.</p>
+<a class="btn" href="index.html#get">See Winnow</a>
+</div>
+
+<p class="meta" style="margin-top:40px">Checked on 1 January 2027 against Microsoft's pages on <a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows">deleting your previous version of Windows</a> and <a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/go-back-to-the-previous-version-of-windows">going back to it</a>.</p>
+</main>
+<footer><p><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="privacy.html">Privacy notice</a><br>Windows is a trademark of Microsoft Corporation. Winnow is not made by Microsoft.</p></footer>
+</body>
+</html>

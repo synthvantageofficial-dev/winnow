@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 "System &amp; reserved" is huge? How to check | Winnow</title>
+<meta name="description" content="A Windows 11 bug let one hidden log file grow to hundreds of GB. Check yours in a few minutes with what Windows already has, and see what to do if it is big.">
+<link rel="canonical" href="https://getwinnow.onrender.com/system-reserved-storage.html">
+<meta property="og:title" content="One Windows 11 log file reached 513 GB. Check yours.">
+<meta property="og:description" content="It should be a few MB. How to check it, which update fixes it, and what to do if it stays big.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header><div><a class="brand" href="index.html"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="6" cy="11" rx="3.4" ry="5.6" transform="rotate(25 6 11)"/><circle cx="12.6" cy="6" r="2.1"/><circle cx="15.2" cy="2.6" r="1.3"/></svg>Winnow</a></div></header>
+<main>
+<h1>Is &ldquo;System &amp; reserved&rdquo; eating your Windows 11 drive?</h1>
+<p class="lead">Windows 11 had a bug where one hidden log file kept growing. Microsoft fixed it in July 2026, but the file may not shrink on its own. Here is how to check yours with what Windows already has.</p>
+
+<div class="size" role="img" aria-label="The log file should be a few megabytes. On one PC it was 513 gigabytes.">
+  <b>A few MB</b><i class="s"></i>
+  <b>513 GB</b><i></i>
+  <small>What the file should be, and what it was on one affected PC.</small>
+</div>
+
+<h2>1. Look at the number in Settings</h2>
+<p>Open <span class="path">Settings &gt; System &gt; Storage</span>, click <span class="path">Show more categories</span>, then <span class="path">System &amp; reserved</span>. Windows splits it into parts.</p>
+<table>
+<tr><th>If this part is big</th><th>It means</th></tr>
+<tr><td>System files</td><td>Hundreds of GB here points to the bug. Go to step 2.</td></tr>
+<tr><td>Hibernation file</td><td>Not the bug. See <a href="#other">when it is something else</a>.</td></tr>
+<tr><td>Virtual memory</td><td>Not the bug. Windows manages this one, so leave it alone.</td></tr>
+</table>
+
+<h2>2. Measure the file itself</h2>
+<p>The file is called <span class="path">CapabilityAccessManager.db-wal</span>. It belongs to the part of Windows that keeps track of which apps use your camera, microphone and location.</p>
+<p>File Explorer can't show its size, because Windows keeps normal accounts out of that folder. Click Start, type <span class="path">cmd</span>, choose <span class="path">Run as administrator</span>, and paste this:</p>
+<div class="cmd"><code id="c">robocopy "C:\ProgramData\Microsoft\Windows\CapabilityAccessManager" "%TEMP%\CAMCheck" /L /B /R:0 /W:0 /BYTES /NP</code><button type="button" id="copy">Copy</button></div>
+<p>The <span class="path">/L</span> means list only: nothing is copied or deleted. Find the line with the file name. The number next to it is the size in bytes.</p>
+<table>
+<tr><th>Size in the list</th><th>What to do</th></tr>
+<tr><td>Up to 7 digits (a few MB or less)</td><td>Your PC is fine. Something else is using the space.</td></tr>
+<tr><td>8 or 9 digits (10 MB to 1 GB)</td><td>Do step 3, then measure again a few days later to see if it grows.</td></tr>
+<tr><td>10 digits or more (1 GB and up)</td><td>Most likely the bug. Go to step 3.</td></tr>
+</table>
+
+<h2>3. Install the fix</h2>
+<p>Run <span class="path">Windows Update</span> and restart. The fix first came as an optional update in June 2026 (KB5095093), then went to everyone in July (KB5101650). If your PC is up to date, you won't see those numbers any more, because newer monthly updates include the fix.</p>
+<p>To be sure, press <span class="path">Win + R</span>, type <span class="path">winver</span> and look at the build. Version 24H2 is fixed from 26100.8737, version 25H2 from 26200.8737.</p>
+
+<h2>4. If the file is still big</h2>
+<p>Run the command from step 2 again after the restart. Microsoft doesn't say whether a file that already grew will shrink. Some people reported that theirs only went back to normal after they removed it by hand.</p>
+<div class="warn"><p><strong>Don't simply delete it while Windows is running.</strong> The file is in use, and removing it the wrong way can cause problems. Back up your files first and follow the procedure that <a href="https://www.pcworld.com/article/3191618/microsoft-fixed-the-windows-11-storage-bug-how-to-check-if-youre-good.html">PCWorld links to</a>.</p></div>
+
+<h2 id="other">When it is something else</h2>
+<p><strong>Hibernation file.</strong> If you never use hibernate, run <span class="path">powercfg /h off</span> in the same administrator window. The file goes away. This also turns off Fast Startup, so starting the PC may take a little longer. <span class="path">powercfg /h on</span> brings it back.</p>
+<p><strong>Old update files.</strong> In <span class="path">Settings &gt; System &gt; Storage &gt; Temporary files</span>, look for Windows Update Cleanup and Previous Windows installation(s). Once the second one is gone, you can't roll back to the older version.</p>
+<p><strong>Your own files.</strong> Old installers, duplicates, videos and games don't count as System &amp; reserved. They show up under Apps, Documents, Videos and Other on the same Storage page. Here is <a href="c-drive-full.html">what is safe to delete there</a>.</p>
+
+<div class="app">
+<h2>And the rest of the drive?</h2>
+<p>I make Winnow, a Windows app for that last group: your own files. It scans every drive, explains in plain English what each pile is, and deletes only what you approve. It doesn't touch the log file on this page. That file belongs to Windows.</p>
+<p>The download and overview scan cost nothing. The full summary and cleaning are $19.99, once.</p>
+<a class="btn" href="index.html#get">See Winnow</a>
+</div>
+
+<p class="meta" style="margin-top:40px">Checked on 1 January 2027. Sources: <a href="https://www.ghacks.net/2026/07/08/microsoft-confirms-windows-11-bug-that-can-consume-over-500gb-of-storage-through-permission-log-file/">gHacks, 8 July 2026</a> and <a href="https://www.pcworld.com/article/3191618/microsoft-fixed-the-windows-11-storage-bug-how-to-check-if-youre-good.html">PCWorld</a>.</p>
+</main>
+<footer><p><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="privacy.html">Privacy notice</a><br>Windows is a trademark of Microsoft Corporation. Winnow is not made by Microsoft.</p></footer>
+<script>
+document.getElementById("copy").onclick=async function(){
+  var c=document.getElementById("c");
+  try{await navigator.clipboard.writeText(c.textContent);this.textContent="Copied"}
+  catch(e){var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);this.textContent="Press Ctrl+C"}
+};
+</script>
+</body>
+</html>

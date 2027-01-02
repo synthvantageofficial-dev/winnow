@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it safe to delete? Check a Windows file or folder | Winnow</title>
+<meta name="description" content="Type a Windows file or folder name and see whether it is safe to delete, needs a second look, or should be left alone.">
+<link rel="canonical" href="https://getwinnow.onrender.com/is-it-safe-to-delete.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="help.css">
+<style>#q{width:100%;font:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:8px;margin:0 0 8px}.it{border-bottom:1px solid var(--line);padding:14px 0}.it b{display:block}.v{font-weight:600}.v0{color:var(--ok)}.v1{color:#a34700}.v2{color:#b3261e}</style>
+</head>
+<body>
+<header><div><a class="brand" href="index.html">Winnow</a></div></header>
+<main>
+<h1>Is it safe to delete?</h1>
+<p class="lead">Type a file or folder name from your Windows PC. Nothing you type leaves this page.</p>
+<input id="q" type="search" placeholder="For example: WinSxS, Temp, AppData" aria-label="File or folder name" autocomplete="off">
+<div id="r" aria-live="polite"></div>
+<div class="app"><h2>Not on the list?</h2><p>I make Winnow, a Windows app that scans your drives and explains each group of files in plain English. Nothing is deleted until you say yes. The download (671 MB) and overview scan cost nothing; the full summary and cleaning are $19.99, once. It is new, so Windows may show a warning on the installer.</p><a class="btn" href="index.html#get">See Winnow</a></div>
+</main>
+<script>
+const D=[["Temp folder (%temp%)", "temp tmp %temp% appdata local temp", "Safe to delete", "Programs make new temporary files. Restart first so nothing is using them."], ["Browser cache", "cache chrome edge firefox", "Safe to delete", "Clear it in the browser's settings, cached images and files only, or you are signed out of websites."], ["Thumbnails", "thumbnail thumbs.db", "Safe to delete", "Windows draws the small previews again."], ["Windows Update Cleanup", "windows update cleanup", "Safe to delete", "Use the Temporary files list. You can't uninstall those updates afterwards."], ["Old installers (.exe, .msi, .iso in Downloads)", "installer setup exe msi iso", "Safe to delete", "The installed program keeps working. Keep paid installers you can't download again."], ["Downloads folder", "downloads", "Look first", "These are your own files. Sort by size and check each one."], ["Recycle Bin", "recycle bin trash", "Look first", "Emptying it removes everything in it for good."], ["Windows.old", "windows.old previous windows installation", "Look first", "It is your way back to the older Windows version. Remove it from Temporary files if the PC runs well."], ["OneDrive folder", "onedrive", "Look first", "Deleting removes the online copy too. Use Free up space instead."], ["Duplicate photos and videos", "duplicate copy photos videos", "Look first", "Fine if one good copy stays. Open both first."], ["Games", "game steam", "Look first", "Uninstall from Steam or the launcher. Some saved games are not kept online."], ["Phone backups (iTunes, Apple Devices)", "iphone backup itunes mobilesync apple", "Look first", "It may be the only copy of an old phone. Delete it inside the app."], ["C:\\Windows\\WinSxS", "winsxs", "Leave it alone", "Microsoft warns the PC might not start. Windows Update Cleanup is the safe way to shrink it."], ["C:\\Windows\\Installer", "windows installer msp", "Leave it alone", "Windows needs these files to update and uninstall programs."], ["System32", "system32 syswow64 windows folder", "Leave it alone", "This is Windows itself."], ["Program Files", "program files", "Leave it alone", "Uninstall the program in Settings instead."], ["AppData and ProgramData", "appdata programdata roaming", "Leave it alone", "Programs keep settings there, and some of your data."], ["pagefile.sys", "pagefile swapfile", "Leave it alone", "Windows uses it as extra memory and manages its size."], ["hiberfil.sys", "hiberfil hibernate", "Look first", "Don't delete it by hand. It goes if you turn hibernation off with powercfg /h off, and Fast Startup goes with it."]];
+const V=["Safe to delete","Look first","Leave it alone"],q=document.getElementById("q"),r=document.getElementById("r");
+function draw(){const s=q.value.trim().toLowerCase();const m=D.filter(d=>!s||(d[0]+" "+d[1]).toLowerCase().includes(s));
+r.textContent="";if(!m.length){r.textContent="Not on this list. If you don't know what it is, don't delete it yet.";return}
+for(const d of m){const e=document.createElement("div");e.className="it";for(const [t,x,c] of [["b",d[0],""],["span",d[2]+". ","v v"+V.indexOf(d[2])],["span",d[3],""]]){const n=document.createElement(t);n.textContent=x;n.className=c;e.append(n)}r.append(e)}}
+q.oninput=draw;draw();
+</script>
+<footer><p><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="privacy.html">Privacy notice</a><br>Windows is a trademark of Microsoft Corporation. Winnow is not made by Microsoft.</p></footer>
+</body>
+</html>
