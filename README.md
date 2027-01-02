@@ -17,3 +17,6 @@ New app: no user reviews yet, and the installer is not code-signed, so Windows S
 - [C drive full: what is safe to delete](https://getwinnow.onrender.com/c-drive-full.html)
 - [System and reserved storage using too much space](https://getwinnow.onrender.com/system-reserved-storage.html)
 - [Deleting Windows.old](https://getwinnow.onrender.com/windows-old.html)
+- [AppData folder too big](https://getwinnow.onrender.com/appdata-folder-too-big.html)
+- [Are temporary files safe to delete?](https://getwinnow.onrender.com/temp-files-safe-to-delete.html)
+- [C drive भर गई? (Hindi)](https://getwinnow.onrender.com/c-drive-full-hindi.html)
